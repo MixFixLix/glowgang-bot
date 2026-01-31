@@ -1,7 +1,8 @@
 import telebot
 from telebot import types
+import os
 
-BOT_API_TOKEN = ''
+BOT_API_TOKEN = os.getenv("BOT_API_TOKEN")
 bot = telebot.TeleBot(BOT_API_TOKEN)
 
 user_states = {}
