@@ -83,7 +83,15 @@ def admin_reply(message):
 
 @bot.message_handler(func=lambda m: True)
 def handle_all_messages(message):
-    bot.send_message(message.chat.id, "<b><i>⁉️ Я вас не понял.\n Давайте начнём сначала -> /start</i></b>", parse_mode="HTML")
+    if user_states.get(message.chat.id) in ["writing_message", "writing_to_admin"]:
+        return
+    bot.send_message(
+        message.chat.id,
+        "<b><i>⁉️ Я вас не понял.\nДавайте начнём сначала -> /start</i></b>",
+        parse_mode="HTML"
+    )
 
 
-bot.infinity_polling()
+if __name__ == "__main__":
+    print("Бот запущен...")
+    bot.infinity_polling()
